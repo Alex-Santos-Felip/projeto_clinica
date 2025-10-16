@@ -1,0 +1,69 @@
+/* RESET E FONTES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+body { background-color: #f8f9fa; color: #2c3e50; }
+
+/* CONTAINER */
+.container { display: flex; height: 100vh; }
+
+/* SIDEBAR */
+.sidebar { width: 260px; background-color: #2C3E50; color: white; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 0;}
+.logo { text-align: center; font-size: 1.4rem; font-weight: 600; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.2);}
+.sidebar nav { display: flex; flex-direction: column; padding: 20px; gap: 15px; }
+.sidebar a { color: #ecf0f1; text-decoration: none; font-size: 1rem; padding: 10px 15px; border-radius: 8px; transition: 0.3s;}
+.sidebar a i { margin-right: 8px; }
+.sidebar a:hover, .sidebar a.active { background-color: #3498db; color: white; }
+.logout { color: #e74c3c; text-align: center; padding: 10px; font-weight: 500; border-top: 1px solid rgba(255,255,255,0.1); }
+
+/* CONTEÚDO PRINCIPAL */
+.content { flex: 1; padding: 30px; overflow-y: auto; }
+header h1 { font-size: 1.8rem; color: #34495e; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
+
+/* LAYOUT PRINCIPAL */
+.main-area { display: flex; gap: 25px; height: calc(100% - 70px); }
+
+/* CALENDÁRIO */
+.calendar-section { flex: 2; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);}
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;}
+.calendar-header button { padding: 5px 10px; background: #3498db; color: white; border: none; border-radius: 6px; cursor: pointer; }
+.calendar-header h2 { font-size: 1.2rem; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.day { background: #f9f9f9; padding: 12px; border-radius: 8px; text-align: center; cursor: pointer; transition: 0.3s; position: relative;}
+.day:hover { background: #ecf6fd; }
+.day.today { border: 2px solid #3498db; font-weight: 600; }
+
+/* BADGES DE AGENDAMENTO NO CALENDÁRIO */
+.day .badge { display: block; background-color: #e67e22; color: white; font-size: 0.65rem; padding: 2px 5px; border-radius: 6px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge.finalizado { background-color: #2ecc71; }
+.badge.confirmado { background-color: #3498db; }
+
+/* LISTA DE AGENDAMENTOS */
+.lista-pacientes { flex: 1; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+.lista-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.lista-header input { padding: 10px; width: 200px; border-radius: 8px; border: 1px solid #ccc; }
+.cards { display: flex; flex-direction: column; gap: 15px; }
+.paciente-card { display: flex; align-items: center; justify-content: space-between; background: #f9f9f9; padding: 15px; border-radius: 10px; transition: 0.2s; }
+.paciente-card:hover { background-color: #ecf6fd; }
+.info h3 { margin-bottom: 5px; font-weight: 600; }
+.info p { font-size: 0.9rem; color: #555; }
+.status { padding: 5px 12px; border-radius: 20px; font-weight: 500; text-transform: uppercase; font-size: 0.8rem; color: white;}
+.status.pendente { background-color: #e67e22;}
+.status.finalizado { background-color: #2ecc71;}
+.status.confirmado { background-color: #3498db;}
+
+/* MODAL */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); justify-content: center; align-items: center; z-index: 1000;}
+.modal-content { background: white; padding: 25px; border-radius: 12px; width: 350px; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.1);}
+.close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; }
+.btn-salvar { background-color: #3498db; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: 500; transition: 0.3s; width: 100%;}
+.btn-salvar:hover { background-color: #2980b9; }
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .main-area { flex-direction: column; }
+  .sidebar { width: 100%; flex-direction: row; justify-content: space-around; }
+}

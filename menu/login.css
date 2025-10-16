@@ -1,0 +1,212 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #1a1a1a;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.login-container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+/* Lado esquerdo com imagem e gradiente */
+.lado-esquerdo {
+  flex: 1.1;
+  display: flex;
+  justify-content: flex-start; /* conteúdo mais para a esquerda */
+  align-items: flex-end;       /* ancorado na parte inferior */
+  flex-direction: column;
+  position: relative;
+  background: linear-gradient(-45deg, #2C3E50, #3498db, #6DD5FA, #2980B9);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.conteudo-esquerdo {
+  display: flex;
+  flex-direction: column;
+  align-items: normal; * conteúdo à esquerda */
+  max-width: 400px;
+  color: white;
+  margin-left: 20px; /* pequeno espaçamento da borda */
+}
+
+.conteudo-esquerdo h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  
+  font-weight: 500;
+  text-shadow: 1px 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.conteudo-esquerdo img {
+  width: 100%;
+  max-height: 90vh;
+  object-fit: contain; /* mantém a imagem inteira visível */
+ 
+  transition: transform 0.3s, box-shadow 0.3s;
+  margin-left: -90px; /* desloca imagem mais para a esquerda */
+}
+
+
+
+/* Lado direito com login */
+.lado-direito {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f9fa;
+}
+
+/* Caixa de login maior */
+.form-container {
+  width: 95%;
+  max-width: 500px;
+  text-align: center;
+  border-radius: 25px;
+  padding: 60px 40px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  background-color: #fff;
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.form-container:hover {
+  transform: translateY(-5px);
+}
+
+/* Abas */
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 35px;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 16px 0;
+  border: none;
+  background-color: #e0e0e0;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  border-radius: 12px 12px 0 0;
+  font-weight: 500;
+}
+
+.tab-button i {
+  margin-right: 8px;
+}
+
+.tab-button.active {
+  background-color: #3498db;
+  color: white;
+  box-shadow: 0 6px 12px rgba(52,152,219,0.4);
+}
+
+/* Formulários */
+.form {
+  display: none;
+  flex-direction: column;
+}
+
+.form.active {
+  display: flex;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-10px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.input-wrapper {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.input-wrapper i {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #3498db;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 16px 16px 16px 50px;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  font-size: 1.05rem;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+.input-wrapper input:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 15px rgba(52,152,219,0.4);
+  outline: none;
+  transform: scale(1.02);
+}
+
+.btn-login {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 18px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #3498db;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+  background-color: #2980b9;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(41,128,185,0.4);
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .lado-esquerdo, .lado-direito {
+    flex: none;
+    width: 100%;
+    height: auto;
+  }
+
+  .conteudo-esquerdo img {
+    height: 35vh;
+    margin-left: 0;
+  }
+
+  .form-container {
+    width: 90%;
+    padding: 40px 20px;
+  }
+}

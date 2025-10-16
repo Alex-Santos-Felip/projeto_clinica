@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Geral | Clínica</title>
+  <link rel="stylesheet" href="./painel_geral.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/7dc3015b72.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="container">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">🏥 <span>Clínica Vida+</span></div>
+    <nav>
+      <a href="painel_geral.html" class="active"><i class="fas fa-tachometer-alt"></i> Painel</a>
+      <a href="pacientes.html"><i class="fas fa-user-injured"></i> Pacientes</a>
+      <a href="exames.html"><i class="fas fa-stethoscope"></i> Exames</a>
+      <a href="agendamentos.html"><i class="fas fa-calendar-check"></i> Agendamentos</a>
+      <a href="#"><i class="fas fa-user-md"></i> Médicos</a>
+      <a href="#"><i class="fas fa-chart-line"></i> Relatórios</a>
+    </nav>
+    <a href="login.html" class="logout"><i class="fas fa-sign-out-alt"></i> Sair</a>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="content">
+    <header>
+      <h1><i class="fas fa-tachometer-alt"></i> Painel Geral</h1>
+    </header>
+
+    <div class="main-area painel-geral">
+      <!-- CARDS DE RESUMO -->
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-user-injured"></i></div>
+        <div class="card-info">
+          <h3>Pacientes</h3>
+          <p id="totalPacientes">120</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-stethoscope"></i></div>
+        <div class="card-info">
+          <h3>Exames</h3>
+          <p id="totalExames">75</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="card-info">
+          <h3>Agendamentos</h3>
+          <p id="totalAgendamentos">35</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-user-md"></i></div>
+        <div class="card-info">
+          <h3>Médicos</h3>
+          <p id="totalMedicos">8</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRÁFICOS SIMPLES -->
+    <section class="charts">
+      <div class="chart-card">
+        <h3>Agendamentos por Status</h3>
+        <div class="chart-placeholder">[Gráfico]</div>
+      </div>
+      <div class="chart-card">
+        <h3>Exames Realizados</h3>
+        <div class="chart-placeholder">[Gráfico]</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+</body>
+</html>

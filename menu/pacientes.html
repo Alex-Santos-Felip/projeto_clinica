@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel - Pacientes</title>
+  <link rel="stylesheet" href="pacientes.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/7dc3015b72.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <div class="container">
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+      <div class="logo">
+        🏥 <span>Clínica Vida+</span>
+      </div>
+    <nav>
+      <a href="painel_geral.html"><i class="fas fa-tachometer-alt"></i> Painel</a>
+      <a href="pacientes.html" class="active"><i class="fas fa-user-injured"></i> Pacientes</a>
+      <a href="exames.html"><i class="fas fa-stethoscope"></i> Exames</a>
+      <a href="agendamentos.html"><i class="fas fa-calendar-check"></i> Agendamentos</a>
+      <a href="#"><i class="fas fa-user-md"></i> Médicos</a>
+      <a href="#"><i class="fas fa-chart-line"></i> Relatórios</a>
+    </nav>
+      <a href="login.html" class="logout"><i class="fas fa-sign-out-alt"></i> Sair</a>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="content">
+      <header>
+        <h1><i class="fas fa-user-plus"></i> Cadastro de Pacientes</h1>
+      </header>
+
+      <!-- MENSAGEM DE SUCESSO -->
+      <div class="alerta-sucesso" id="alerta-sucesso">
+        ✅ Paciente cadastrado com sucesso!
+      </div>
+
+      <div class="main-area">
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <section class="form-container">
+          <h2>🧍 Dados Pessoais</h2>
+          <form id="formCadastro">
+            <div class="input-group">
+              <label>Nome Completo</label>
+              <input type="text" placeholder="Ex: João Silva" required>
+            </div>
+            <div class="input-group">
+              <label>Telefone</label>
+              <input type="text" placeholder="(00) 90000-0000" required>
+            </div>
+            <div class="input-group">
+              <label>Email</label>
+              <input type="email" placeholder="exemplo@email.com" required>
+            </div>
+            <div class="input-group">
+              <label>Data de Nascimento</label>
+              <input type="date" required>
+            </div>
+            <div class="input-group">
+              <label>Endereço</label>
+              <input type="text" placeholder="Rua, número, bairro" required>
+            </div>
+            <button type="submit" class="btn-salvar"><i class="fas fa-save"></i> Salvar</button>
+          </form>
+        </section>
+
+        <!-- LISTA DE PACIENTES -->
+        <section class="lista-pacientes">
+          <div class="lista-header">
+            <h2>👥 Pacientes Cadastrados</h2>
+            <input type="text" placeholder="🔍 Buscar paciente...">
+          </div>
+          <div class="cards" id="listaPacientes">
+            <div class="paciente-card">
+              <i class="fas fa-user-circle avatar"></i>
+              <div class="info">
+                <h3>Maria Souza</h3>
+                <p>📞 (85) 98888-9999</p>
+              </div>
+              <div class="acoes">
+                <i class="fas fa-edit editar"></i>
+                <i class="fas fa-trash deletar"></i>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    const form = document.getElementById('formCadastro');
+    const lista = document.getElementById('listaPacientes');
+    const alerta = document.getElementById('alerta-sucesso');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nome = form.querySelector('input[placeholder="Ex: João Silva"]').value;
+      const telefone = form.querySelector('input[placeholder="(00) 90000-0000"]').value;
+
+      // Cria novo card de paciente
+      const card = document.createElement('div');
+      card.classList.add('paciente-card');
+      card.innerHTML = `
+        <i class="fas fa-user-circle avatar"></i>
+        <div class="info">
+          <h3>${nome}</h3>
+          <p>📞 ${telefone}</p>
+        </div>
+        <div class="acoes">
+          <i class="fas fa-edit editar"></i>
+          <i class="fas fa-trash deletar"></i>
+        </div>
+      `;
+      lista.appendChild(card);
+
+      // Limpa os campos
+      form.reset();
+
+      // Mostra alerta de sucesso
+      alerta.classList.add('mostrar');
+      setTimeout(() => {
+        alerta.classList.remove('mostrar');
+      }, 2500);
+    });
+  </script>
+
+</body>
+</html>

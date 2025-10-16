@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel - Agendamentos</title>
+  <link rel="stylesheet" href="agendamentos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/7dc3015b72.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="container">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">🏥 <span>Clínica Vida+</span></div>
+    <nav>
+      <a href="painel_geral.html"><i class="fas fa-tachometer-alt"></i> Painel</a>
+      <a href="pacientes.html"><i class="fas fa-user-injured"></i> Pacientes</a>
+      <a href="exames.html"><i class="fas fa-stethoscope"></i> Exames</a>
+      <a href="agendamentos.html" class="active"><i class="fas fa-calendar-check"></i> Agendamentos</a>
+      <a href="#"><i class="fas fa-user-md"></i> Médicos</a>
+      <a href="#"><i class="fas fa-chart-line"></i> Relatórios</a>
+    </nav>
+    <a href="login.html" class="logout"><i class="fas fa-sign-out-alt"></i> Sair</a>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="content">
+    <header>
+      <h1><i class="fas fa-calendar-check"></i> Agendamentos</h1>
+    </header>
+
+    <div class="main-area">
+      <!-- CALENDÁRIO -->
+      <section class="calendar-section">
+        <div class="calendar-header">
+          <button id="prevMonth">&lt;</button>
+          <h2 id="monthYear"></h2>
+          <button id="nextMonth">&gt;</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <!-- LISTA DE AGENDAMENTOS -->
+      <section class="lista-pacientes">
+        <div class="lista-header">
+          <h2>📋 Agendamentos</h2>
+          <input type="text" placeholder="🔍 Buscar agendamento..." id="searchInput">
+        </div>
+        <div class="cards" id="listaAgendamentos">
+          <!-- Agendamentos serão adicionados dinamicamente -->
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL DE AGENDAMENTO -->
+<div class="modal" id="modalAgendamento">
+  <div class="modal-content">
+    <span class="close-btn" id="closeModal">&times;</span>
+    <h2>📅 Novo Agendamento</h2>
+    <form id="formAgendamento">
+      <div class="input-group">
+        <label>Nome do Paciente</label>
+        <input type="text" placeholder="Digite o nome do paciente" required>
+      </div>
+      <div class="input-group">
+        <label>Hora</label>
+        <input type="time" required>
+      </div>
+      <div class="input-group">
+        <label>Tipo de Consulta</label>
+        <select required>
+          <option value="">Selecione</option>
+          <option>Consulta Geral</option>
+          <option>Exame</option>
+          <option>Retorno</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Status</label>
+        <select required>
+          <option value="Pendente">Pendente</option>
+          <option value="Confirmado">Confirmado</option>
+          <option value="Finalizado">Finalizado</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-salvar">Agendar</button>
+    </form>
+  </div>
+</div>
+
+<script src="agendamentos.js"></script>
+</body>
+</html>
